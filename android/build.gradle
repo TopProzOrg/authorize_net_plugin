@@ -4,36 +4,34 @@ version '1.0'
 buildscript {
     repositories {
         google()
-        jcenter()
+        mavenCentral()
         maven { url "https://jitpack.io" }
-
     }
-
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.1.0'
-    }
-}
-
-rootProject.allprojects {
-    repositories {
-        google()
-        jcenter()
+        classpath 'com.android.tools.build:gradle:8.1.1'  // ✅ modern AGP version
     }
 }
 
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 30
+    namespace "com.jparrack.authorize_net_plugin"
+    compileSdkVersion 34  
+
+    defaultConfig {
+        minSdkVersion 21
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 
     repositories {
         maven { url "https://jitpack.io" }
     }
+}
 
-    dependencies {
-        implementation 'com.github.AuthorizeNet:accept-sdk-android:1.04'
-    }
-    defaultConfig {
-        minSdkVersion 26
-    }
+dependencies {
+    implementation 'net.authorize:accept-sdk-android:1.0.2'
 }
